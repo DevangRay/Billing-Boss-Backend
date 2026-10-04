@@ -20,7 +20,7 @@ async function swaggerPlugin(fastify: FastifyInstance) {
                 },
             ],
             tags: [
-                { name: 'Auth', description: 'User registration, login, logout, and JWT token refresh' },
+                { name: 'Auth', description: 'User registration, login, logout, and JWT token refresh. The authentication process is manually managed.' },
                 { name: 'Users', description: 'Authenticated user profile and order history' },
                 { name: 'Events', description: 'Browse available events and their seating inventory' },
                 { name: 'Tickets', description: 'Reserve seats with distributed locking and process payments via Stripe' },

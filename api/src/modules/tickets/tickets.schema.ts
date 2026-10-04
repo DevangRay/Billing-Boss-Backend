@@ -4,7 +4,7 @@ import { PaymentMethod } from "../../lib/payment-method.js";
 // POST /reserve
 export const reserveTicketSchema: FastifySchema = {
     tags: ["Tickets"],
-    description: "Reserve 1 or more seats for a specific event. This will create a temporary Redis lock, using a Lua script for guaranteed atomicity, on the seats for 15 minutes. The endpoint returns a signed JWT reservation token that can be used to complete the purchase with the [POST] /tickets/purchase endpoint. The endpoint also employes retry jitter to help avoid resource locks when multiple users are trying to reserve the same seats at the same time.",
+    description: "Reserve 1 or more seats for a specific event. This will create a temporary Redis lock, using a Lua script for guaranteed atomicity, on the seats for 15 minutes. The endpoint returns a signed JWT reservation token that can be used to complete the purchase with the [POST] /tickets/purchase endpoint. The endpoint also leverages retry jitter to help avoid resource locks when multiple users are trying to reserve the same seats at the same time.",
     security: [{ bearerAuth: [] }],
     headers: {
         type: "object",

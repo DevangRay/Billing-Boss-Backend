@@ -25,7 +25,7 @@
 Testing the core-concurrency requierment. Exactly 1 user succeeds when many race for the same seat. This was verified under load.
 ### Load Test: 400 Concurrent Reservation Requests from 200 Users
 #### Discussion
-50 virtual users simultaneously hit the same seat reservation endpoint.
+50 virtual users simultaneously hit the seat reservation endpoint to request the same resources.
 Redis's atomic Lua script ensures exactly one lock is acquired — the 
 remaining 399 receive a 409 conflict response, directly proving the solution properly supports concurrency.
 #### Command used:
